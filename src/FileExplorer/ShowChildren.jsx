@@ -9,15 +9,15 @@ const ShowChildren = ({ item }) => {
 	const marginLeft = depth * 20;
 	const handleClick = (e) => {
 		e.stopPropagation();
+		if (item.type !== "folder") return;
 		setShowChildren((prev) => !prev);
 	};
 
 	return (
 		<div
-			key={item.name}
 			style={{
 				marginLeft: marginLeft + "px",
-				cursor: item.type === "folder" ? "pointer" : "none",
+				cursor: item.type === "folder" ? "pointer" : "not-allowed",
 			}}
 			onClick={handleClick}
 		>

@@ -1,6 +1,5 @@
 import { folderData } from "./FileData";
 import ShowChildren from "./ShowChildren";
-// import "./FileExplorer.css";
 
 const FileExplorer = () => {
 	return (

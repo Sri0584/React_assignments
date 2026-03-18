@@ -7,7 +7,7 @@ const Calendar = () => {
 	const { dateArray, monthName } = useCalendarData(year, month);
 
 	const handleLeftClick = () => {
-		if (month < 10 && month > 0) {
+		if (month > 0) {
 			setMonth(month - 1);
 		} else {
 			setYear(year - 1);
@@ -15,7 +15,7 @@ const Calendar = () => {
 		}
 	};
 	const handleRightClick = () => {
-		if (month <= 10) {
+		if (month < 11) {
 			setMonth(month + 1);
 		} else {
 			setYear(year + 1);
@@ -34,20 +34,14 @@ const Calendar = () => {
 					→
 				</span>
 			</div>
-			{dateArray?.map((dates, i) => (
-				<div key={i}>
-					{dates?.map((dt, i) => (
-						<div className='date-row' key={i}>
-							{dt.map((d, i) => (
-								<div
-									key={d}
-									className={
-										i === 5 || i === 6 ? "date-box weekend" : "date-box"
-									}
-								>
-									{d}
-								</div>
-							))}
+			{dateArray.map((week, i) => (
+				<div className='date-row' key={i}>
+					{week.map((d, i) => (
+						<div
+							key={d}
+							className={i === 5 || i === 6 ? "date-box weekend" : "date-box"}
+						>
+							{d}
 						</div>
 					))}
 				</div>

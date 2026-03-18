@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export const useDebouncedFetch = (query) => {
 	const [state, setState] = useState({
@@ -10,7 +10,7 @@ export const useDebouncedFetch = (query) => {
 	const controllerRef = useRef(null);
 	const timerRef = useRef(null);
 
-	const fetchData = async () => {
+	const fetchData = useCallback(async () => {
 		setState((prev) => ({ ...prev, loading: true }));
 		try {
 			const res = await fetch(`https://api.datamuse.com/sug?s=${query}`, {
@@ -32,7 +32,7 @@ export const useDebouncedFetch = (query) => {
 		} finally {
 			setState((prev) => ({ ...prev, loading: false }));
 		}
-	};
+	}, [query]);
 
 	useEffect(() => {
 		if (timerRef.current) clearTimeout(timerRef.current);
@@ -46,7 +46,7 @@ export const useDebouncedFetch = (query) => {
 			if (timerRef.current) clearTimeout(timerRef.current);
 			if (controllerRef.current) controllerRef.current.abort();
 		};
-	}, [query]);
+	}, [fetchData, query]);
 
 	return { ...state };
 };

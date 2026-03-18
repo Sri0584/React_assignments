@@ -7,9 +7,6 @@ const AutoCompleteSearch = () => {
 	const dataRef = useRef(null);
 	const { data, isLoading, error } = useDebouncedFetch(query);
 
-	if (isLoading) return <div>Loading...</div>;
-	if (error) return <div>{error}</div>;
-
 	useEffect(() => {
 		const handleClickOutside = (event) => {
 			if (dataRef.current && !dataRef.current.contains(event.target)) {
@@ -22,7 +19,10 @@ const AutoCompleteSearch = () => {
 		return () => {
 			document.removeEventListener("mousedown", handleClickOutside);
 		};
-	}, [dataRef]);
+	}, []);
+
+	if (isLoading) return <div>Loading...</div>;
+	if (error) return <div>{error}</div>;
 
 	const formatData = (word) => {
 		//bold highlight the matched part of the word

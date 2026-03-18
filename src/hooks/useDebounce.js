@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const useDebounce = (val, delay = 1000) => {
 	const [debouncedValue, setDebouncedValue] = useState(val);
@@ -7,7 +7,7 @@ const useDebounce = (val, delay = 1000) => {
 		const timer = setTimeout(() => setDebouncedValue(val), delay);
 
 		return () => clearTimeout(timer);
-	}, [val]);
+	}, [delay, val]);
 
 	return debouncedValue;
 };
