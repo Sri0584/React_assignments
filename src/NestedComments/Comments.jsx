@@ -13,19 +13,12 @@ const Comments = ({ post, setPostsData, postsData }) => {
 		const postToUpdate = updatedPosts.find((p) => p.id === post.id);
 		const commentToUpdate = postToUpdate.comments.find((c) => c.id === id);
 		commentToUpdate.comments.push({
-			id: formCommentsID(id),
+			id: `${id}.${commentToUpdate.comments.length + 1}`,
 			text: reply,
 			comments: [],
 		});
 
 		setPostsData(updatedPosts);
-	};
-
-	const formCommentsID = (commentID) => {
-		const post1 = post.comments.find((c) => c.id === commentID);
-
-		const commentsLength = post1.comments.length;
-		return `${commentID}.${commentsLength + 1}`;
 	};
 
 	return (
